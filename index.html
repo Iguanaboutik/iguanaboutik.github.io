@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mi Tienda de Ropa</title>
+  
+  <!-- Snipcart CSS -->
+  <link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.3.3/default/snipcart.css" />
+  
+  <style>
+    /* Fondo gradiente como en tu diseño */
+    body {
+      background: linear-gradient(135deg, #5dbcd2, #2c4e52);
+      color: #111;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    /* Barra lateral izquierda */
+    .sidebar {
+      width: 100px;
+      background: rgba(255,255,255,0.1);
+      padding: 20px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      position: fixed;
+      height: 100%;
+      z-index: 100;
+    }
+
+    .sidebar img {
+      width: 80px;
+      border-radius: 50%;
+      border: 2px solid white;
+    }
+
+    .sidebar p {
+      text-align: center;
+      font-size: 0.75rem;
+      margin: 0;
+    }
+
+    .social-icons img {
+      width: 40px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .social-icons img:hover {
+      transform: scale(1.1);
+    }
+
+    /* Contenido principal */
+    .main-content {
+      margin-left: 100px;
+      padding: 20px;
+      width: calc(100% - 100px);
+      overflow-x: hidden;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .hero img {
+      width: 200px;
+      border: 2px solid white;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .hero-text h2 {
+      font-size: 1.8rem;
+      margin: 0 0 10px 0;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 20px;
+      margin-top: 30px;
+    }
+
+    .product {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .product:hover {
+      transform: translateY(-5px);
+    }
+
+    .product label {
+      display: block;
+      font-size: 0.8rem;
+      margin: 5px 0;
+    }
+
+    .product .price {
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero { flex-direction: column; }
+      .products-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+      .main-content { margin-left: 0; width: 100%; }
+      .sidebar { position: relative; width: 100%; flex-direction: row; justify-content: space-around; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <img src="https://via.placeholder.com/80?text=Foto" alt="Foto" />
+    <p>Conoce mi emprendimiento</p>
+    <div class="social-icons">
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" />
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111464.png" alt="Facebook" />
+      <img src="https://cdn-icons-png.flaticon.com/512/2111/2111465.png" alt="Email" />
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="hero">
+      <img src="https://via.placeholder.com/200?text=Iguana+Colorida" alt="Iguana" />
+      <div class="hero-text">
+        <h2>PRESENTACION DE LA IGUANA Y PASOS PARA COMPRAR</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla ac interdum ligula, id iaculis mauris. Aenean sed ullamcorper mi. Fusce bibendum sem a risus congue placerat pellentesque a leo. Nunc ut dolor eu metus rutrum semper eu et metus. In ornare nunc id eros aliquam semper. Nam blandit tempor nulla nec pretium. Mauris et consequat metus.</p>
+      </div>
+    </div>
+
+    <div class="products-grid">
+      <!-- Productos con Snipcart -->
+      <div class="product">
+        <label>CODIGO</label>
+        <div>ROPA</div>
+        <button class="snipcart-add-item"
+          data-item-id="ropa-1"
+          data-item-name="Camiseta Estampada"
+          data-item-price="3000"
+          data-item-url="/"
+          data-item-description="Camiseta de algodón con diseño exclusivo"
+          data-item-image="https://via.placeholder.com/150?text=Camiseta">
+          $3.000 — Añadir
+        </button>
+      </div>
+
+      <div class="product">
+        <label>CODIGO</label>
+        <div>ROPA</div>
+        <button class="snipcart-add-item"
+          data-item-id="ropa-2"
+          data-item-name="Pantalón Holgado"
+          data-item-price="5000"
+          data-item-url="/"
+          data-item-description="Pantalón cómodo, talla única"
+          data-item-image="https://via.placeholder.com/150?text=Pantalón">
+          $5.000 — Añadir
+        </button>
+      </div>
+
+      <div class="product">
+        <label>CODIGO</label>
+        <div>ROPA</div>
+        <button class="snipcart-add-item"
+          data-item-id="ropa-3"
+          data-item-name="Bufanda Artesanal"
+          data-item-price="2500"
+          data-item-url="/"
+          data-item-description="Tejida a mano"
+          data-item-image="https://via.placeholder.com/150?text=Bufanda">
+          $2.500 — Añadir
+        </button>
+      </div>
+
+      <!-- Agrega más productos igual -->
+    </div>
+
+    <!-- Formulario de contacto con Formspree -->
+    <div style="background: white; padding: 20px; border-radius: 10px; margin-top: 40px;">
+      <h3>¿Preguntas? ¡Escríbeme!</h3>
+      <form action="https://formspree.io/f/xnngrlpn" method="POST">
+        <input type="email" name="email" placeholder="Tu correo" required style="width:100%; padding:10px; margin:10px 0; border:1px solid #ccc; border-radius:5px;">
+        <textarea name="message" placeholder="Tu mensaje" required style="width:100%; padding:10px; height:100px; border:1px solid #ccc; border-radius:5px;"></textarea>
+        <button type="submit" style="background:#6dd400; color:white; padding:10px 20px; border:none; border-radius:30px; cursor:pointer;">
+          Enviar mensaje
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Snipcart cart (invisible until clicked) -->
+  <div hidden id="snipcart" data-api-key="NGZmZGU1MjItMmFlZC00NWQwLTllZjUtODk3OWMzNWU0YzJmNjM4OTY1MTU5OTgxMzI1MjY0"></div>
+
+  <!-- Snipcart JS -->
+  <script src="https://cdn.snipcart.com/themes/v3.3.3/default/snipcart.js"></script>
+
+</body>
+</html>
